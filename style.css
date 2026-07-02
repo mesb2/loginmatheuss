@@ -1,0 +1,175 @@
+/* ===========================================================================
+   style.css  —  visual compartilhado pelas telas de login, cadastro e painel
+   As cores ficam em "variáveis" (:root) para facilitar a personalização.
+   =========================================================================== */
+
+:root {
+  /* Cores Temáticas: Mar Profundo & Detalhes Verde-Água/Marinho */
+  --cor-tinta:          #ffffff;   /* Títulos e textos principais  */
+  --cor-suave:          #a5b9cc;   /* Textos secundários (subtítulo, labels)  */
+  --cor-primaria:       #55c7c1;   /* Botão principal o */
+  --cor-primaria-forte: #297470;   /* ainda mais escuro para o hover do botão */
+  --cor-borda:          #2d5a7b;   /* Bordas dos inputs */
+  
+  /* Cartão em Azul Esverdeado Escuro puxado da foto (com leve transparência para efeito moderno) */
+  --cor-card:           rgba(10, 45, 50, 0.85); 
+  
+  /* Cores de mensagens de status ajustadas para o tema escuro */
+  --cor-erro:           #ff6b6b;
+  --cor-erro-bg:        rgba(220, 38, 38, 0.2);
+  --cor-ok:             #4ade80;
+  --cor-ok-bg:          rgba(21, 128, 61, 0.2);
+
+  /* Elementos de destaque adicionais (como o ponto da marca) em Verde Água Azulado Claro */
+  --cor-destaque-claro: #4cd1c0;
+
+  /* Endereço da imagem de fundo que você escolheu */
+  --imagem-fundo: url('https://oeco.org.br/wp-content/uploads/2019/09/Mar.jpg');
+
+  /* Medidas */
+  --raio:   14px;
+  --sombra: 0 15px 35px rgba(0, 0, 0, 0.4); /* Sombra mais escura para o cartão se destacar no fundo */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--cor-tinta);
+  
+  /* Configuração para a imagem do mar ocupar todo o fundo sem distorcer */
+  background-image: var(--imagem-fundo);
+  background-size: cover;       
+  background-position: center;  
+  background-attachment: fixed; 
+  background-repeat: no-repeat; 
+}
+
+/* Cartão central que contém o formulário */
+.cartao {
+  width: 100%;
+  max-width: 400px;
+  background: var(--cor-card);
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Borda fina e sutil de vidro */
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 36px 32px;
+  backdrop-filter: blur(8px); /* Dá um efeito levemente embaçado na água atrás do cartão */
+}
+
+/* Marca / logo simples no topo */
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.marca .ponto {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--cor-destaque-claro); /* Ponto agora usa o verde-água claro */
+}
+.marca span { 
+  font-weight: 600; 
+  letter-spacing: .2px; 
+  color: var(--cor-tinta);
+}
+
+h1 {
+  font-family: "Sora", system-ui, sans-serif;
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+  color: var(--cor-tinta);
+}
+.subtitulo {
+  color: var(--cor-suave);
+  font-size: .92rem;
+  margin-bottom: 24px;
+}
+
+/* Campos do formulário */
+.campo { margin-bottom: 16px; }
+.campo label {
+  display: block;
+  font-size: .85rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--cor-suave); /* Texto do label mais suave para melhor estética */
+}
+.campo input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: .95rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9); /* Input levemente claro para contraste excelente ao digitar */
+  color: #0b1b3d; /* Texto digitado em marinho escuro para leitura perfeita */
+  transition: border-color .15s, box-shadow .15s;
+}
+.campo input:focus {
+  outline: none;
+  border-color: var(--cor-destaque-claro); /* Foco do input muda para o verde-água */
+  box-shadow: 0 0 0 3px rgba(76, 209, 192, 0.3);
+}
+
+/* Botão principal */
+.botao {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: .98rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--cor-primaria); /* Azul Marinho */
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: background .15s, transform 0.1s;
+}
+.botao:hover    { background: var(--cor-primaria-forte); }
+.botao:active   { transform: scale(0.98); }
+.botao:disabled { opacity: .6; cursor: not-allowed; }
+
+/* Link no rodapé do cartão (ir para cadastro / login) */
+.rodape-link {
+  margin-top: 20px;
+  text-align: center;
+  font-size: .9rem;
+  color: var(--cor-suave);
+}
+.rodape-link a {
+  color: var(--cor-destaque-claro); /* Link agora usa o verde-água azulado claro */
+  font-weight: 600;
+  text-decoration: none;
+}
+.rodape-link a:hover { text-decoration: underline; }
+
+/* Caixa de mensagem (erro ou sucesso). Fica escondida até existir mensagem. */
+.mensagem {
+  margin-bottom: 16px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: .88rem;
+  display: none;
+}
+.mensagem.erro    { display: block; background: var(--cor-erro-bg); color: var(--cor-erro); border: 1px solid rgba(220, 38, 38, 0.4); }
+.mensagem.sucesso { display: block; background: var(--cor-ok-bg);   color: var(--cor-ok);   border: 1px solid rgba(21, 128, 61, 0.4); }
+
+/* Caixa de informação do painel (área logada) */
+.painel-info {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 20px;
+  font-size: .92rem;
+  color: var(--cor-suave);
+  word-break: break-all;
+}
+.painel-info strong { color: var(--cor-tinta); }
